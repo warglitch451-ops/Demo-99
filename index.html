@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Aesthetics | Dermatology Clinic BurJuman Dubai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #F8F4EE;
+            --gold: #C5A779;
+            --charcoal: #292522;
+            --beige: #E9DED1;
+            --white: #FFFFFF;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--charcoal);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            background: rgba(248, 244, 238, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 167, 121, 0.2);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 15px 5%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            letter-spacing: 2px;
+            color: var(--charcoal);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .btn-consultation {
+            background: var(--gold);
+            color: var(--white);
+            padding: 12px 28px;
+            border: none;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-consultation:hover {
+            background: var(--charcoal);
+            transform: translateY(-2px);
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--charcoal);
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            background: linear-gradient(rgba(248, 244, 238, 0.6), rgba(248, 244, 238, 0.6)), 
+                        url('https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            margin-top: 0;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(40px, 6vw, 72px);
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 35px;
+            color: #555;
+            max-width: 500px;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .section-title .line {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 0 auto;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 0;
+            border: 1px solid var(--beige);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .service-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+
+        .service-info {
+            padding: 30px;
+        }
+
+        .service-info h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .service-info p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Doctors Section */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .doctor-card {
+            text-align: center;
+        }
+
+        .doctor-image {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: var(--beige);
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid var(--gold);
+        }
+
+        .doctor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+        }
+
+        .doctor-card h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .doctor-card span {
+            color: var(--gold);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Results Section (Natural Results) */
+        .results-section {
+            background: var(--beige);
+        }
+
+        .results-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .result-item {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .result-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .result-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 40px;
+            color: white;
+        }
+
+        /* Dark Section */
+        .dark-section {
+            background: var(--charcoal);
+            color: var(--white);
+        }
+
+        .dark-section .section-title h2 {
+            color: var(--white);
+        }
+
+        /* Contact & Form */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-info h3 {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            margin-bottom: 25px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .info-item h4 {
+            color: var(--gold);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .booking-form {
+            background: var(--white);
+            padding: 50px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--beige);
+            background: var(--cream);
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            border-color: var(--gold);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 18px;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: var(--gold);
+        }
+
+        /* Map */
+        .map-container {
+            width: 100%;
+            height: 450px;
+            margin-top: 60px;
+            border: 1px solid var(--beige);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 80px 5% 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h4 {
+            color: var(--gold);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3d3935;
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #777;
+        }
+
+        /* Floating Buttons */
+        .floating-actions {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 999;
+        }
+
+        .float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: var(--transition);
+        }
+
+        .float-whatsapp {
+            background: #25D366;
+        }
+
+        .float-call {
+            background: var(--gold);
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .float-btn svg {
+            width: 30px;
+            height: 30px;
+            fill: currentColor;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .mobile-toggle {
+                display: flex;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .results-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 42px;
+            }
+            .booking-form {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Mobile Menu Active */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--cream);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            transform: translateX(100%);
+            transition: var(--transition);
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-menu a {
+            font-size: 24px;
+            text-decoration: none;
+            color: var(--charcoal);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* Success Message */
+        #form-success {
+            display: none;
+            background: #f0fff4;
+            color: #2f855a;
+            padding: 20px;
+            border: 1px solid #c6f6d5;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="close-menu" onclick="toggleMenu()">&times;</div>
+        <a href="#home" onclick="toggleMenu()">Home</a>
+        <a href="#services" onclick="toggleMenu()">Treatments</a>
+        <a href="#doctors" onclick="toggleMenu()">Our Doctors</a>
+        <a href="#results" onclick="toggleMenu()">The Art of Results</a>
+        <a href="#contact" onclick="toggleMenu()">Contact</a>
+        <a href="#contact" class="btn-consultation" onclick="toggleMenu()">Book Now</a>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">GLOW<span>AESTHETICS</span></a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Treatments</a>
+            <a href="#doctors">Doctors</a>
+            <a href="#results">Results</a>
+            <a href="#contact">Contact</a>
+            <a href="#contact" class="btn-consultation">Book Consultation</a>
+        </div>
+        <div class="mobile-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h4 class="serif" style="color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; font-size: 14px;">BurJuman Mall, Dubai</h4>
+            <h1>Redefining Radiance Through Science</h1>
+            <p>Experience the pinnacle of aesthetic excellence at Glow Aesthetics. Our BurJuman branch offers world-class dermatology treatments tailored to your unique skin profile.</p>
+            <div style="display: flex; gap: 20px;">
+                <a href="#services" class="btn-consultation" style="background: var(--charcoal);">Explore Treatments</a>
+                <a href="#contact" class="btn-consultation">Book Visit</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-title">
+            <h2>Premium Treatments</h2>
+            <div class="line"></div>
+            <p style="margin-top: 15px; color: #777;">Advanced aesthetic solutions for face, body, and hair.</p>
+        </div>
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=800" alt="HydraFacial">
+                </div>
+                <div class="service-info">
+                    <h3>HydraFacial MD</h3>
+                    <p>The ultimate skin detoxifying and deep cleansing treatment for a lasting, healthy glow.</p>
+                    <a href="#contact" style="color: var(--gold); text-decoration: none; font-size: 12px; font-weight: 600; text-transform: uppercase;">Enquire Now</a>
+                </div>
+            </div>
+            <!-- Service 2 -->
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1614806687472-36423985a73e?auto=format&fit=crop&q=80&w=800" alt="Laser Hair Removal">
+                </div>
+                <div class="service-info">
+                    <h3>Laser Hair Removal</h3>
+                    <p>Painless, medical-grade laser technology for permanent hair reduction on all skin types.</p>
+                    <a href="#contact" style="color: var(--gold); text-decoration: none; font-size: 12px; font-weight: 600; text-transform: uppercase;">Enquire Now</a>
+                </div>
+            </div>
+            <!-- Service 3 -->
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=800" alt="Botox and Fillers">
+                </div>
+                <div class="service-info">
+                    <h3>Botox & Fillers</h3>
+                    <p>Expertly administered injectables to smooth fine lines and restore youthful facial volume.</p>
+                    <a href="#contact" style="color: var(--gold); text-decoration: none; font-size: 12px; font-weight: 600; text-transform: uppercase;">Enquire Now</a>
+                </div>
+            </div>
+            <!-- Service 4 -->
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?auto=format&fit=crop&q=80&w=800" alt="Skin Rejuvenation">
+                </div>
+                <div class="service-info">
+                    <h3>Skin Rejuvenation</h3>
+                    <p>Advanced PRP and Mesotherapy treatments to stimulate collagen and revitalize skin texture.</p>
+                    <a href="#contact" style="color: var(--gold); text-decoration: none; font-size: 12px; font-weight: 600; text-transform: uppercase;">Enquire Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results">
+        <div class="section-title">
+            <h2>The Art of Natural Results</h2>
+            <div class="line"></div>
+            <p style="margin-top: 15px; color: #777;">We believe in enhancement, not alteration. Our focus is on healthy, luminous skin.</p>
+        </div>
+        <div class="results-gallery">
+            <div class="result-item">
+                <img src="https://images.unsplash.com/photo-1598440441973-1960969d2737?auto=format&fit=crop&q=80&w=1200" alt="Dermatology Excellence">
+                <div class="result-overlay">
+                    <h3 class="serif">Clinical Precision</h3>
+                    <p>Expert dermatological care focused on long-term skin health.</p>
+                </div>
+            </div>
+            <div class="result-item">
+                <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&q=80&w=1200" alt="Aesthetic Results">
+                <div class="result-overlay">
+                    <h3 class="serif">Natural Radiance</h3>
+                    <p>Subtle enhancements that bring out your inherent beauty.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section id="doctors">
+        <div class="section-title">
+            <h2>Our Medical Experts</h2>
+            <div class="line"></div>
+            <p style="margin-top: 15px; color: #777;">Meet our team of DHA licensed specialists at BurJuman.</p>
+        </div>
+        <div class="doctors-grid">
+            <!-- Doctor 1 -->
+            <div class="doctor-card">
+                <div class="doctor-image">
+                    <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=600" alt="Dr. Anam Zehra">
+                </div>
+                <h3>Dr. Anam Zehra</h3>
+                <span>GP Aesthetic</span>
+            </div>
+            <!-- Doctor 2 -->
+            <div class="doctor-card">
+                <div class="doctor-image">
+                    <img src="https://images.unsplash.com/photo-1623854767233-2d2c3b7a4a42?auto=format&fit=crop&q=80&w=600" alt="Dr. Swati Kadam">
+                </div>
+                <h3>Dr. Swati Kadam</h3>
+                <span>GP with Dermatology</span>
+            </div>
+            <!-- Doctor 3 -->
+            <div class="doctor-card">
+                <div class="doctor-image">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71f1536783?auto=format&fit=crop&q=80&w=600" alt="Dr. Priya Kumari">
+                </div>
+                <h3>Dr. Priya Kumari</h3>
+                <span>Dermatology & Aesthetics</span>
+            </div>
+            <!-- Doctor 4 -->
+            <div class="doctor-card">
+                <div class="doctor-image">
+                    <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&q=80&w=600" alt="Dr. Lata Devi Sajnani">
+                </div>
+                <h3>Dr. Lata Devi Sajnani</h3>
+                <span>General Practitioner</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="dark-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3 class="serif">Connect with our BurJuman Clinic</h3>
+                <p style="margin-bottom: 40px; color: #aaa;">Visit us at our flagship location in BurJuman Mall for a personalized consultation with our experts.</p>
+                
+                <div class="info-item">
+                    <div>
+                        <h4>Location</h4>
+                        <p>205, Second Floor, Next to Bariks Salon,<br>BurJuman Mall, Dubai, UAE.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div>
+                        <h4>Contact Numbers</h4>
+                        <p>+971 56 898 5301<br>+971 56 508 8898</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div>
+                        <h4>Email Address</h4>
+                        <p>info@glowdubai.ae</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div>
+                        <h4>Opening Hours</h4>
+                        <p>Monday to Sunday: 10 AM – 10 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-form">
+                <h3 class="serif" style="color: var(--charcoal); margin-bottom: 30px; font-size: 24px;">Request a Consultation</h3>
+                <form id="consultationForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="name" required placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="+971 00 000 0000">
+                    </div>
+                    <div class="form-group">
+                        <label>Treatment Interested In</label>
+                        <select id="treatment">
+                            <option value="General Consultation">General Consultation</option>
+                            <option value="HydraFacial">HydraFacial</option>
+                            <option value="Laser Hair Removal">Laser Hair Removal</option>
+                            <option value="Botox & Fillers">Botox & Fillers</option>
+                            <option value="Skin Rejuvenation">Skin Rejuvenation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Date</label>
+                        <input type="date" id="date">
+                    </div>
+                    <button type="submit" class="submit-btn">Book My Appointment</button>
+                    <div id="form-success">Thank you! Your request has been received. Our team will contact you shortly to confirm your BurJuman appointment.</div>
+                </form>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3608.971239276906!2d55.30138977610113!3d25.23789462947231!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f432585966453%3A0x6a0c497334796078!2sBurJuman!5e0!3m2!1sen!2sae!4v1715694200000!5m2!1sen!2sae" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">GLOW<span>AESTHETICS</span></div>
+                <p style="color: #aaa; font-size: 14px; max-width: 300px;">A premium dermatology and aesthetic clinic dedicated to providing the highest standard of skin care in the heart of Dubai.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Treatments</h4>
+                <ul>
+                    <li><a href="#services">HydraFacial</a></li>
+                    <li><a href="#services">Laser Hair Removal</a></li>
+                    <li><a href="#services">Botox & Fillers</a></li>
+                    <li><a href="#services">PRP Therapy</a></li>
+                    <li><a href="#services">Mesotherapy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#doctors">Our Doctors</a></li>
+                    <li><a href="#results">Results</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>BurJuman Branch</h4>
+                <p style="color: #aaa; font-size: 14px;">
+                    205, Second Floor,<br>
+                    BurJuman Mall, Dubai.<br><br>
+                    T: +971 56 898 5301<br>
+                    E: info@glowdubai.ae
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Glow Aesthetics Dermatology Clinic. All Rights Reserved.</p>
+            <p>DHA Licensed Facility</p>
+        </div>
+    </footer>
+
+    <!-- Floating Actions -->
+    <div class="floating-actions">
+        <a href="tel:+971568985301" class="float-btn float-call" title="Call Us">
+            <svg viewBox="0 0 24 24"><path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></svg>
+        </a>
+        <a href="https://wa.me/971568985301?text=Hello%20Glow%20Aesthetics,%20I%20would%20like%20to%20enquire%20about%20treatments%20and%20book%20a%20consultation%20at%20your%20BurJuman%20branch." class="float-btn float-whatsapp" target="_blank" title="WhatsApp Us">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42 1.56 1.56 2.41 3.63 2.41 5.82 0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.23 8.25-8.23m-3.85 3.09c-.21 0-.35.07-.48.22-.13.16-.49.48-.49 1.18 0 .7.51 1.38.58 1.48.07.1 1.01 1.54 2.45 2.17.34.15.61.24.82.31.35.11.66.1.91.06.28-.04.86-.35 1.01-.88.15-.53.15-.98.11-1.08-.04-.1-.15-.16-.31-.24-.16-.08-.98-.48-1.13-.53-.15-.05-.27-.08-.38.08-.11.16-.42.53-.51.64-.1.1-.19.11-.35.03-.16-.08-.65-.24-1.24-.77-.46-.41-.76-.92-.85-1.08-.09-.16-.01-.24.07-.32.07-.07.16-.18.24-.27.08-.09.11-.16.16-.27.05-.11.03-.21-.01-.31-.05-.1-.38-.92-.52-1.27-.14-.35-.29-.3-.38-.3z"/></svg>
+        </a>
+    </div>
+
+    <script>
+        // Sticky Header Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Form Submission
+        const form = document.getElementById('consultationForm');
+        const successMsg = document.getElementById('form-success');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Basic Validation
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+
+            if(name && email && phone) {
+                // Simulate loading
+                const btn = form.querySelector('.submit-btn');
+                const originalText = btn.innerText;
+                btn.innerText = "Processing...";
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    form.reset();
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                    successMsg.style.display = 'block';
+                    
+                    // Scroll to success message
+                    successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        successMsg.style.display = 'none';
+                    }, 5000);
+                }, 1500);
+            }
+        });
+
+        // Smooth Scroll for all links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if(this.getAttribute('href') !== "#") {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html></html>
